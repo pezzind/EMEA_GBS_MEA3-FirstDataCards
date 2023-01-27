@@ -1,13 +1,13 @@
-<Activity mc:Ignorable="sap sap2010" x:Class="FirstData_AccountSummary_Table" this:FirstData_AccountSummary_Table.FirstData_MID="1202883" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:mva="clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:this="clr-namespace:" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<Activity mc:Ignorable="sap sap2010" x:Class="FirstData_AccountSummary_Table" this:FirstData_AccountSummary_Table.FirstData_MID="1202883" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:this="clr-namespace:" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <x:Members>
     <x:Property Name="EndDate_Exist" Type="OutArgument(x:Boolean)" />
     <x:Property Name="NoResults_Exist" Type="OutArgument(x:Boolean)" />
     <x:Property Name="FirstData_MID" Type="InArgument(x:String)" />
   </x:Members>
-  <mva:VisualBasic.Settings>
+  <VisualBasic.Settings>
     <x:Null />
-  </mva:VisualBasic.Settings>
-  <sap:VirtualizedContainerService.HintSize>1495,4031</sap:VirtualizedContainerService.HintSize>
+  </VisualBasic.Settings>
+  <sap:VirtualizedContainerService.HintSize>1585,4057</sap:VirtualizedContainerService.HintSize>
   <sap2010:WorkflowViewState.IdRef>FirstData_AccountSummary_Table_1</sap2010:WorkflowViewState.IdRef>
   <TextExpression.NamespacesForImplementation>
     <sco:Collection x:TypeArguments="x:String">
@@ -32,6 +32,8 @@
       <x:String>System.Windows.Markup</x:String>
       <x:String>UiPath.Core</x:String>
       <x:String>UiPath.Core.Activities</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
     </sco:Collection>
   </TextExpression.NamespacesForImplementation>
   <TextExpression.ReferencesForImplementation>
@@ -57,9 +59,10 @@
       <AssemblyReference>UiPath.Excel</AssemblyReference>
       <AssemblyReference>UiPath.Mail</AssemblyReference>
       <AssemblyReference>System.ComponentModel.Composition</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities.Design</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="FirstData_AccountSummary_Table" sap:VirtualizedContainerService.HintSize="1455,3951" sap2010:WorkflowViewState.IdRef="Sequence_2">
+  <Sequence DisplayName="FirstData_AccountSummary_Table" sap:VirtualizedContainerService.HintSize="1595,3992" sap2010:WorkflowViewState.IdRef="Sequence_2">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:Boolean" Name="PostingDate_Exist" />
     </Sequence.Variables>
@@ -68,13 +71,13 @@
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <ui:BrowserScope Browser="{x:Null}" SearchScope="{x:Null}" TimeoutMS="{x:Null}" UiBrowser="{x:Null}" BrowserType="Chrome" DisplayName="Attach Browser " sap:VirtualizedContainerService.HintSize="1433,3827" sap2010:WorkflowViewState.IdRef="BrowserScope_1" InformativeScreenshot="f1c372c02fc1b9ed9e9a5004d62a2490" Selector="&lt;html app='chrome.exe' title='Online Account Information*' /&gt;">
+    <ui:BrowserScope Browser="{x:Null}" SearchScope="{x:Null}" TimeoutMS="{x:Null}" UiBrowser="{x:Null}" BrowserType="Chrome" DisplayName="Attach Browser " sap:VirtualizedContainerService.HintSize="1533,3881" sap2010:WorkflowViewState.IdRef="BrowserScope_1" InformativeScreenshot="f1c372c02fc1b9ed9e9a5004d62a2490" Selector="&lt;html app='chrome.exe' title='Online Account Information*' /&gt;">
       <ui:BrowserScope.Body>
         <ActivityAction x:TypeArguments="x:Object">
           <ActivityAction.Argument>
             <DelegateInArgument x:TypeArguments="x:Object" Name="ContextTarget" />
           </ActivityAction.Argument>
-          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="1419,3681" sap2010:WorkflowViewState.IdRef="Sequence_1">
+          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="1499,3734" sap2010:WorkflowViewState.IdRef="Sequence_1">
             <Sequence.Variables>
               <Variable x:TypeArguments="x:String" Name="dataJan" />
             </Sequence.Variables>
@@ -83,7 +86,7 @@
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
-            <DoWhile DisplayName="Do While" sap:VirtualizedContainerService.HintSize="1397,51" sap2010:WorkflowViewState.IdRef="DoWhile_1">
+            <DoWhile DisplayName="Do While" sap:VirtualizedContainerService.HintSize="1437,52" sap2010:WorkflowViewState.IdRef="DoWhile_1">
               <sap:WorkflowViewStateService.ViewState>
                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                   <x:Boolean x:Key="IsExpanded">False</x:Boolean>
@@ -93,11 +96,11 @@
               <DoWhile.Condition>[PostingDate_Exist = False]</DoWhile.Condition>
               <ui:UiElementExists DisplayName="Element Exists 'Posting date'" Exists="[PostingDate_Exist]" sap:VirtualizedContainerService.HintSize="314,68" sap2010:WorkflowViewState.IdRef="UiElementExists_1">
                 <ui:UiElementExists.Target>
-                  <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Selector="&lt;webctrl name='55B' tag='INPUT' type='text' rowName='                                             Posting Date - From:                                         ' /&gt;" TimeoutMS="3000" WaitForReady="INTERACTIVE" />
+                  <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="269f1393-94e3-47dc-89d3-54481eec35b2" Selector="&lt;webctrl name='55B' tag='INPUT' type='text' rowName='                                             Posting Date - From:                                         ' /&gt;" TimeoutMS="3000" WaitForReady="INTERACTIVE" />
                 </ui:UiElementExists.Target>
               </ui:UiElementExists>
             </DoWhile>
-            <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="1397,51" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;Check Posting date exist: &quot;+ PostingDate_Exist.ToString]">
+            <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="1437,52" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;Check Posting date exist: &quot;+ PostingDate_Exist.ToString]">
               <sap:WorkflowViewStateService.ViewState>
                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                   <x:Boolean x:Key="IsExpanded">False</x:Boolean>
@@ -105,7 +108,7 @@
                 </scg:Dictionary>
               </sap:WorkflowViewStateService.ViewState>
             </ui:LogMessage>
-            <ui:Click DelayBefore="{x:Null}" DelayMS="{x:Null}" ClickType="CLICK_SINGLE" DisplayName="Click 'MID'" sap:VirtualizedContainerService.HintSize="1397,106" sap2010:WorkflowViewState.IdRef="Click_2" KeyModifiers="None" MouseButton="BTN_LEFT" SendWindowMessages="False" SimulateClick="False">
+            <ui:Click DelayBefore="{x:Null}" DelayMS="{x:Null}" AlterIfDisabled="True" ClickType="CLICK_SINGLE" DisplayName="Click 'MID'" sap:VirtualizedContainerService.HintSize="1437,107" sap2010:WorkflowViewState.IdRef="Click_2" KeyModifiers="None" MouseButton="BTN_LEFT" SendWindowMessages="False" SimulateClick="False">
               <ui:Click.CursorPosition>
                 <ui:CursorPosition Position="Center">
                   <ui:CursorPosition.OffsetX>
@@ -117,16 +120,24 @@
                 </ui:CursorPosition>
               </ui:Click.CursorPosition>
               <ui:Click.Target>
-                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" TimeoutMS="{x:Null}" InformativeScreenshot="b4588fc674952bf6726b0ee7329e9d01" Selector="&lt;webctrl id='merchbutton-button' tag='BUTTON' aaname='Select Merchant Number' type='button' /&gt;" WaitForReady="INTERACTIVE" />
+                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="0a1eb299-9d3f-4896-b1f8-239c45d56853" InformativeScreenshot="b4588fc674952bf6726b0ee7329e9d01" Selector="&lt;webctrl id='merchbutton-button' tag='BUTTON' aaname='Select Merchant Number' type='button' /&gt;" WaitForReady="INTERACTIVE">
+                  <ui:Target.TimeoutMS>
+                    <InArgument x:TypeArguments="x:Int32" />
+                  </ui:Target.TimeoutMS>
+                </ui:Target>
               </ui:Click.Target>
             </ui:Click>
-            <ui:TypeInto DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" Activate="True" ClickBeforeTyping="False" DisplayName="Type Into 'MID'" EmptyField="True" sap:VirtualizedContainerService.HintSize="1397,134" sap2010:WorkflowViewState.IdRef="TypeInto_3" SendWindowMessages="False" SimulateType="False" Text="[FirstData_MID]">
+            <ui:TypeInto DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" Activate="True" AlterIfDisabled="True" ClickBeforeTyping="False" DisplayName="Type Into 'MID'" EmptyField="True" sap:VirtualizedContainerService.HintSize="1437,135" sap2010:WorkflowViewState.IdRef="TypeInto_3" SendWindowMessages="False" SimulateType="False" Text="[FirstData_MID]">
               <ui:TypeInto.Target>
-                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" TimeoutMS="{x:Null}" InformativeScreenshot="4566bf7f8cfa8ab99faedbedd8cd32d1" Selector="&lt;webctrl id='id_40A' tag='INPUT' colName='                                              ' rowName='Enter Merchant Number:' type='text' /&gt;" WaitForReady="INTERACTIVE" />
+                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="b934755d-ac27-4b55-b719-ac1612edad6d" InformativeScreenshot="4566bf7f8cfa8ab99faedbedd8cd32d1" Selector="&lt;webctrl id='id_40A' tag='INPUT' colName='                                              ' rowName='Enter Merchant Number:' type='text' /&gt;" WaitForReady="INTERACTIVE">
+                  <ui:Target.TimeoutMS>
+                    <InArgument x:TypeArguments="x:Int32" />
+                  </ui:Target.TimeoutMS>
+                </ui:Target>
               </ui:TypeInto.Target>
             </ui:TypeInto>
-            <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="1397,91" sap2010:WorkflowViewState.IdRef="LogMessage_6" Level="Info" Message="[&quot;Inserted MID: &quot;+ FirstData_MID]" />
-            <ui:Click DelayBefore="{x:Null}" DelayMS="{x:Null}" ClickType="CLICK_SINGLE" DisplayName="Click 'Change'" sap:VirtualizedContainerService.HintSize="1397,106" sap2010:WorkflowViewState.IdRef="Click_3" KeyModifiers="None" MouseButton="BTN_LEFT" SendWindowMessages="False" SimulateClick="False">
+            <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="1437,92" sap2010:WorkflowViewState.IdRef="LogMessage_6" Level="Info" Message="[&quot;Inserted MID: &quot;+ FirstData_MID]" />
+            <ui:Click DelayBefore="{x:Null}" DelayMS="{x:Null}" AlterIfDisabled="True" ClickType="CLICK_SINGLE" DisplayName="Click 'Change'" sap:VirtualizedContainerService.HintSize="1397,106" sap2010:WorkflowViewState.IdRef="Click_3" KeyModifiers="None" MouseButton="BTN_LEFT" SendWindowMessages="False" SimulateClick="False">
               <ui:Click.CursorPosition>
                 <ui:CursorPosition Position="Center">
                   <ui:CursorPosition.OffsetX>
@@ -138,11 +149,15 @@
                 </ui:CursorPosition>
               </ui:Click.CursorPosition>
               <ui:Click.Target>
-                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" TimeoutMS="{x:Null}" InformativeScreenshot="64166a7918512732eddb5705ea5682a4" Selector="&lt;webctrl aaname='Change' tag='BUTTON' class='change' type='button' /&gt;" WaitForReady="INTERACTIVE" />
+                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="2b02d0c8-d15a-4cee-a743-2694a7f1baac" InformativeScreenshot="64166a7918512732eddb5705ea5682a4" Selector="&lt;webctrl aaname='Change' tag='BUTTON' class='change' type='button' /&gt;" WaitForReady="INTERACTIVE">
+                  <ui:Target.TimeoutMS>
+                    <InArgument x:TypeArguments="x:Int32" />
+                  </ui:Target.TimeoutMS>
+                </ui:Target>
               </ui:Click.Target>
             </ui:Click>
-            <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="1397,91" sap2010:WorkflowViewState.IdRef="LogMessage_7" Level="Info" Message="Click change" />
-            <Sequence DisplayName="Date Sequence" sap:VirtualizedContainerService.HintSize="1397,1885" sap2010:WorkflowViewState.IdRef="Sequence_7">
+            <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="1397,91" sap2010:WorkflowViewState.IdRef="LogMessage_7" Level="Info" Message="[&quot;Click change&quot;]" />
+            <Sequence DisplayName="Date Sequence" sap:VirtualizedContainerService.HintSize="1437,1873" sap2010:WorkflowViewState.IdRef="Sequence_7">
               <sap:WorkflowViewStateService.ViewState>
                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                   <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -172,9 +187,13 @@
                       </Assign.Value>
                     </Assign>
                     <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="314,91" sap2010:WorkflowViewState.IdRef="LogMessage_8" Level="Info" Message="[&quot;DataJan: &quot; + dataJan]" />
-                    <ui:TypeInto DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" Activate="True" ClickBeforeTyping="False" DisplayName="Type Into 'Posting date: From'" EmptyField="True" sap:VirtualizedContainerService.HintSize="314,134" sap2010:WorkflowViewState.IdRef="TypeInto_4" SendWindowMessages="False" SimulateType="False" Text="[dataJan]">
+                    <ui:TypeInto DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" Activate="True" AlterIfDisabled="True" ClickBeforeTyping="False" DisplayName="Type Into 'Posting date: From'" EmptyField="True" sap:VirtualizedContainerService.HintSize="314,134" sap2010:WorkflowViewState.IdRef="TypeInto_4" SendWindowMessages="False" SimulateType="False" Text="[dataJan]">
                       <ui:TypeInto.Target>
-                        <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" TimeoutMS="{x:Null}" InformativeScreenshot="2b5e4ee250f3c9388e3bb2988054dd75" Selector="&lt;webctrl name='55B' tag='INPUT' type='text' rowName='                                             Posting Date - From:                                         ' /&gt;" WaitForReady="INTERACTIVE" />
+                        <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="ddc3d69f-78b4-4dd4-b8dc-4ebc02dc2c69" InformativeScreenshot="2b5e4ee250f3c9388e3bb2988054dd75" Selector="&lt;webctrl name='55B' tag='INPUT' type='text' rowName='                                             Posting Date - From:                                         ' /&gt;" WaitForReady="INTERACTIVE">
+                          <ui:Target.TimeoutMS>
+                            <InArgument x:TypeArguments="x:Int32" />
+                          </ui:Target.TimeoutMS>
+                        </ui:Target>
                       </ui:TypeInto.Target>
                     </ui:TypeInto>
                   </Sequence>
@@ -198,15 +217,19 @@
                       </Assign.Value>
                     </Assign>
                     <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="314,91" sap2010:WorkflowViewState.IdRef="LogMessage_9" Level="Info" Message="[&quot;DataOther: &quot; + dataOther]" />
-                    <ui:TypeInto DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" Activate="True" ClickBeforeTyping="False" DisplayName="Type Into 'Posting date: From'" EmptyField="True" sap:VirtualizedContainerService.HintSize="314,134" sap2010:WorkflowViewState.IdRef="TypeInto_1" SendWindowMessages="False" SimulateType="False" Text="[dataOther]">
+                    <ui:TypeInto DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" Activate="True" AlterIfDisabled="True" ClickBeforeTyping="False" DisplayName="Type Into 'Posting date: From'" EmptyField="True" sap:VirtualizedContainerService.HintSize="314,134" sap2010:WorkflowViewState.IdRef="TypeInto_1" SendWindowMessages="False" SimulateType="False" Text="[dataOther]">
                       <ui:TypeInto.Target>
-                        <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" TimeoutMS="{x:Null}" InformativeScreenshot="2b5e4ee250f3c9388e3bb2988054dd75" Selector="&lt;webctrl name='55B' tag='INPUT' type='text' rowName='                                             Posting Date - From:                                         ' /&gt;" WaitForReady="INTERACTIVE" />
+                        <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="8e6e0f3f-4dae-45e2-a8ab-f818c0603b3d" InformativeScreenshot="2b5e4ee250f3c9388e3bb2988054dd75" Selector="&lt;webctrl name='55B' tag='INPUT' type='text' rowName='                                             Posting Date - From:                                         ' /&gt;" WaitForReady="INTERACTIVE">
+                          <ui:Target.TimeoutMS>
+                            <InArgument x:TypeArguments="x:Int32" />
+                          </ui:Target.TimeoutMS>
+                        </ui:Target>
                       </ui:TypeInto.Target>
                     </ui:TypeInto>
                   </Sequence>
                 </If.Else>
               </If>
-              <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="1375,91" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="Typing Posting date" />
+              <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="1375,91" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[&quot;Typing Posting date&quot;]" />
               <If Condition="[now.Month.ToString.Equals(&quot;1&quot;)]" sap:VirtualizedContainerService.HintSize="1375,823" sap2010:WorkflowViewState.IdRef="If_4">
                 <sap:WorkflowViewStateService.ViewState>
                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
@@ -215,9 +238,13 @@
                   </scg:Dictionary>
                 </sap:WorkflowViewStateService.ViewState>
                 <If.Then>
-                  <ui:TypeInto DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" Activate="True" ClickBeforeTyping="False" DisplayName="Type Into 'Posting date: To'" EmptyField="True" sap:VirtualizedContainerService.HintSize="314,134" sap2010:WorkflowViewState.IdRef="TypeInto_6" SendWindowMessages="False" SimulateType="False" Text="[New DateTime(now.Year-1, now.Month+11,31).ToString(&quot;dd/MM/yyyy&quot;)]">
+                  <ui:TypeInto DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" Activate="True" AlterIfDisabled="True" ClickBeforeTyping="False" DisplayName="Type Into 'Posting date: To'" EmptyField="True" sap:VirtualizedContainerService.HintSize="314,134" sap2010:WorkflowViewState.IdRef="TypeInto_6" SendWindowMessages="False" SimulateType="False" Text="[New DateTime(now.Year-1, now.Month+11,31).ToString(&quot;dd/MM/yyyy&quot;)]">
                     <ui:TypeInto.Target>
-                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" TimeoutMS="{x:Null}" InformativeScreenshot="ec0d07e5e63ee468eff03f1d7bca6ef1" Selector="&lt;webctrl name='28B' tag='INPUT' type='text' rowName='                                             Posting Date - From:                                         ' /&gt;" WaitForReady="INTERACTIVE" />
+                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="27664ddd-0b88-4b85-8b46-f7f0b5b6e372" InformativeScreenshot="ec0d07e5e63ee468eff03f1d7bca6ef1" Selector="&lt;webctrl name='28B' tag='INPUT' type='text' rowName='                                             Posting Date - From:                                         ' /&gt;" WaitForReady="INTERACTIVE">
+                        <ui:Target.TimeoutMS>
+                          <InArgument x:TypeArguments="x:Int32" />
+                        </ui:Target.TimeoutMS>
+                      </ui:Target>
                     </ui:TypeInto.Target>
                   </ui:TypeInto>
                 </If.Then>
@@ -235,9 +262,13 @@
                         </scg:Dictionary>
                       </sap:WorkflowViewStateService.ViewState>
                       <If.Then>
-                        <ui:TypeInto DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" Activate="True" ClickBeforeTyping="False" DisplayName="Type Into 'Posting date: To'" EmptyField="True" sap:VirtualizedContainerService.HintSize="314,134" sap2010:WorkflowViewState.IdRef="TypeInto_8" SendWindowMessages="False" SimulateType="False" Text="[New DateTime(now.Year, now.Month-1, 28).ToString(&quot;dd/MM/yyyy&quot;)]">
+                        <ui:TypeInto DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" Activate="True" AlterIfDisabled="True" ClickBeforeTyping="False" DisplayName="Type Into 'Posting date: To'" EmptyField="True" sap:VirtualizedContainerService.HintSize="314,134" sap2010:WorkflowViewState.IdRef="TypeInto_8" SendWindowMessages="False" SimulateType="False" Text="[New DateTime(now.Year, now.Month-1, 28).ToString(&quot;dd/MM/yyyy&quot;)]">
                           <ui:TypeInto.Target>
-                            <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" TimeoutMS="{x:Null}" InformativeScreenshot="ec0d07e5e63ee468eff03f1d7bca6ef1" Selector="&lt;webctrl name='28B' tag='INPUT' type='text' rowName='                                             Posting Date - From:                                         ' /&gt;" WaitForReady="INTERACTIVE" />
+                            <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="99744923-d033-4bd3-b6cb-2658d8ac4e04" InformativeScreenshot="ec0d07e5e63ee468eff03f1d7bca6ef1" Selector="&lt;webctrl name='28B' tag='INPUT' type='text' rowName='                                             Posting Date - From:                                         ' /&gt;" WaitForReady="INTERACTIVE">
+                              <ui:Target.TimeoutMS>
+                                <InArgument x:TypeArguments="x:Int32" />
+                              </ui:Target.TimeoutMS>
+                            </ui:Target>
                           </ui:TypeInto.Target>
                         </ui:TypeInto>
                       </If.Then>
@@ -255,16 +286,24 @@
                               </scg:Dictionary>
                             </sap:WorkflowViewStateService.ViewState>
                             <If.Then>
-                              <ui:TypeInto DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" Activate="True" ClickBeforeTyping="False" DisplayName="Type Into 'Posting date: To'" EmptyField="True" sap:VirtualizedContainerService.HintSize="314,134" sap2010:WorkflowViewState.IdRef="TypeInto_7" SendWindowMessages="False" SimulateType="False" Text="[New DateTime(now.Year, now.Month-1, 31).ToString(&quot;dd/MM/yyyy&quot;)]">
+                              <ui:TypeInto DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" Activate="True" AlterIfDisabled="True" ClickBeforeTyping="False" DisplayName="Type Into 'Posting date: To'" EmptyField="True" sap:VirtualizedContainerService.HintSize="314,134" sap2010:WorkflowViewState.IdRef="TypeInto_7" SendWindowMessages="False" SimulateType="False" Text="[New DateTime(now.Year, now.Month-1, 31).ToString(&quot;dd/MM/yyyy&quot;)]">
                                 <ui:TypeInto.Target>
-                                  <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" TimeoutMS="{x:Null}" InformativeScreenshot="ec0d07e5e63ee468eff03f1d7bca6ef1" Selector="&lt;webctrl name='28B' tag='INPUT' type='text' rowName='                                             Posting Date - From:                                         ' /&gt;" WaitForReady="INTERACTIVE" />
+                                  <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="9cb42166-062f-4df0-9090-8aae74705a83" InformativeScreenshot="ec0d07e5e63ee468eff03f1d7bca6ef1" Selector="&lt;webctrl name='28B' tag='INPUT' type='text' rowName='                                             Posting Date - From:                                         ' /&gt;" WaitForReady="INTERACTIVE">
+                                    <ui:Target.TimeoutMS>
+                                      <InArgument x:TypeArguments="x:Int32" />
+                                    </ui:Target.TimeoutMS>
+                                  </ui:Target>
                                 </ui:TypeInto.Target>
                               </ui:TypeInto>
                             </If.Then>
                             <If.Else>
-                              <ui:TypeInto DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" Activate="True" ClickBeforeTyping="False" DisplayName="Type Into 'Posting date: To'" EmptyField="True" sap:VirtualizedContainerService.HintSize="314,134" sap2010:WorkflowViewState.IdRef="TypeInto_9" SendWindowMessages="False" SimulateType="False" Text="[New DateTime(now.Year, now.Month-1, 30).ToString(&quot;dd/MM/yyyy&quot;)]">
+                              <ui:TypeInto DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" Activate="True" AlterIfDisabled="True" ClickBeforeTyping="False" DisplayName="Type Into 'Posting date: To'" EmptyField="True" sap:VirtualizedContainerService.HintSize="314,134" sap2010:WorkflowViewState.IdRef="TypeInto_9" SendWindowMessages="False" SimulateType="False" Text="[New DateTime(now.Year, now.Month-1, 30).ToString(&quot;dd/MM/yyyy&quot;)]">
                                 <ui:TypeInto.Target>
-                                  <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" TimeoutMS="{x:Null}" InformativeScreenshot="ec0d07e5e63ee468eff03f1d7bca6ef1" Selector="&lt;webctrl name='28B' tag='INPUT' type='text' rowName='                                             Posting Date - From:                                         ' /&gt;" WaitForReady="INTERACTIVE" />
+                                  <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="01ed926f-0a62-48cb-a8f3-6c23b92d3c3a" InformativeScreenshot="ec0d07e5e63ee468eff03f1d7bca6ef1" Selector="&lt;webctrl name='28B' tag='INPUT' type='text' rowName='                                             Posting Date - From:                                         ' /&gt;" WaitForReady="INTERACTIVE">
+                                    <ui:Target.TimeoutMS>
+                                      <InArgument x:TypeArguments="x:Int32" />
+                                    </ui:Target.TimeoutMS>
+                                  </ui:Target>
                                 </ui:TypeInto.Target>
                               </ui:TypeInto>
                             </If.Else>
@@ -275,9 +314,9 @@
                   </Sequence>
                 </If.Else>
               </If>
-              <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="1375,91" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Info" Message="[&quot;Type Posting date: To: &quot;+ New DateTime(now.Year, now.Month, 1).AddDays(-1).ToString(&quot;MM/dd/yyyy&quot;)]" />
+              <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="1375,92" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Info" Message="[&quot;Type Posting date: To: &quot;+ New DateTime(now.Year, now.Month, 1).AddDays(-1).ToString(&quot;MM/dd/yyyy&quot;)]" />
             </Sequence>
-            <ui:Click DelayBefore="{x:Null}" DelayMS="{x:Null}" ClickType="CLICK_SINGLE" DisplayName="Click 'Search'" sap:VirtualizedContainerService.HintSize="1397,106" sap2010:WorkflowViewState.IdRef="Click_1" KeyModifiers="None" MouseButton="BTN_LEFT" SendWindowMessages="False" SimulateClick="False">
+            <ui:Click DelayBefore="{x:Null}" DelayMS="{x:Null}" AlterIfDisabled="True" ClickType="CLICK_SINGLE" DisplayName="Click 'Search'" sap:VirtualizedContainerService.HintSize="1437,107" sap2010:WorkflowViewState.IdRef="Click_1" KeyModifiers="None" MouseButton="BTN_LEFT" SendWindowMessages="False" SimulateClick="False">
               <ui:Click.CursorPosition>
                 <ui:CursorPosition Position="Center">
                   <ui:CursorPosition.OffsetX>
@@ -289,22 +328,26 @@
                 </ui:CursorPosition>
               </ui:Click.CursorPosition>
               <ui:Click.Target>
-                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" TimeoutMS="{x:Null}" InformativeScreenshot="98a127a3a95792b5b36982ded4209f42" Selector="&lt;webctrl id='search' tag='BUTTON' aaname='Search' type='button' /&gt;" WaitForReady="INTERACTIVE" />
+                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="199f0f5d-3fc2-4374-ab93-be9ed4c9beb9" InformativeScreenshot="98a127a3a95792b5b36982ded4209f42" Selector="&lt;webctrl id='search' tag='BUTTON' aaname='Search' type='button' /&gt;" WaitForReady="INTERACTIVE">
+                  <ui:Target.TimeoutMS>
+                    <InArgument x:TypeArguments="x:Int32" />
+                  </ui:Target.TimeoutMS>
+                </ui:Target>
               </ui:Click.Target>
             </ui:Click>
-            <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="1397,91" sap2010:WorkflowViewState.IdRef="LogMessage_4" Level="Info" Message="Click Search" />
-            <Delay Duration="00:00:05" sap:VirtualizedContainerService.HintSize="1397,22" sap2010:WorkflowViewState.IdRef="Delay_1" />
-            <ui:UiElementExists DisplayName="Element Exists 'End date'" Exists="[EndDate_Exist]" sap:VirtualizedContainerService.HintSize="1397,106" sap2010:WorkflowViewState.IdRef="UiElementExists_2">
+            <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="1437,92" sap2010:WorkflowViewState.IdRef="LogMessage_4" Level="Info" Message="[&quot;Click Search&quot;]" />
+            <Delay Duration="00:00:05" sap:VirtualizedContainerService.HintSize="1437,90" sap2010:WorkflowViewState.IdRef="Delay_1" />
+            <ui:UiElementExists DisplayName="Element Exists 'End date'" Exists="[EndDate_Exist]" sap:VirtualizedContainerService.HintSize="1437,107" sap2010:WorkflowViewState.IdRef="UiElementExists_2">
               <ui:UiElementExists.Target>
-                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" InformativeScreenshot="1ee66abfe88f275d2cd8338b046ad522" Selector="&lt;webctrl id='idtopmessage' tag='DIV' aaname='                          End date:Invalid Date Entered. Please use format (mm/dd/yyyy)              ' class='clear hidden error' /&gt;" TimeoutMS="3000" WaitForReady="INTERACTIVE" />
+                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="251066d2-4e72-4b51-9264-5bd276480fd7" InformativeScreenshot="1ee66abfe88f275d2cd8338b046ad522" Selector="&lt;webctrl id='idtopmessage' tag='DIV' aaname='                          End date:Invalid Date Entered. Please use format (mm/dd/yyyy)              ' class='clear hidden error' /&gt;" TimeoutMS="3000" WaitForReady="INTERACTIVE" />
               </ui:UiElementExists.Target>
             </ui:UiElementExists>
-            <ui:UiElementExists DisplayName="Element Exists 'No Results Found'" Exists="[NoResults_Exist]" sap:VirtualizedContainerService.HintSize="1397,106" sap2010:WorkflowViewState.IdRef="UiElementExists_3">
+            <ui:UiElementExists DisplayName="Element Exists 'No Results Found'" Exists="[NoResults_Exist]" sap:VirtualizedContainerService.HintSize="1437,107" sap2010:WorkflowViewState.IdRef="UiElementExists_3">
               <ui:UiElementExists.Target>
-                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" InformativeScreenshot="b8eb51087afd59529aad3f8c2e4de890" Selector="&lt;webctrl id='idtopmessage' tag='DIV' aaname='                          No Results Found              ' class='clear hidden error' /&gt;" TimeoutMS="3000" WaitForReady="INTERACTIVE" />
+                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="b290aaef-32e4-492d-954b-9617c0e2c407" InformativeScreenshot="b8eb51087afd59529aad3f8c2e4de890" Selector="&lt;webctrl id='idtopmessage' tag='DIV' /&gt;" TimeoutMS="3000" WaitForReady="INTERACTIVE" />
               </ui:UiElementExists.Target>
             </ui:UiElementExists>
-            <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="1397,91" sap2010:WorkflowViewState.IdRef="LogMessage_5" Level="Info" Message="[&quot;Check End date Exist: &quot;+ EndDate_Exist.ToString + &quot;or No Results Found: &quot;+ NoResults_Exist.ToString]" />
+            <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="1437,92" sap2010:WorkflowViewState.IdRef="LogMessage_5" Level="Info" Message="[&quot;Check End date Exist: &quot;+ EndDate_Exist.ToString + &quot;or No Results Found: &quot;+ NoResults_Exist.ToString]" />
           </Sequence>
         </ActivityAction>
       </ui:BrowserScope.Body>
