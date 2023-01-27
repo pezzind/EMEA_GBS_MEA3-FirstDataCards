@@ -1,13 +1,13 @@
-<Activity mc:Ignorable="sap sap2010" x:Class="RetrieveConfigMap" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:mva="clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities" xmlns:p="http://schemas.microsoft.com/workflow/2012/07/xaml/activities" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=mscorlib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=mscorlib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<Activity mc:Ignorable="sap sap2010" x:Class="RetrieveConfigMap" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <x:Members>
     <x:Property Name="out_configMap" Type="OutArgument(scg:Dictionary(x:String, x:String))" />
     <x:Property Name="in_testFlagAssetName" Type="InArgument(x:String)" />
     <x:Property Name="in_configAssetName" Type="InArgument(x:String)" />
   </x:Members>
-  <mva:VisualBasic.Settings>
+  <VisualBasic.Settings>
     <x:Null />
-  </mva:VisualBasic.Settings>
-  <sap:VirtualizedContainerService.HintSize>1077,3406</sap:VirtualizedContainerService.HintSize>
+  </VisualBasic.Settings>
+  <sap:VirtualizedContainerService.HintSize>1097,3756</sap:VirtualizedContainerService.HintSize>
   <sap2010:WorkflowViewState.IdRef>RetrieveConfigMap_1</sap2010:WorkflowViewState.IdRef>
   <TextExpression.NamespacesForImplementation>
     <sco:Collection x:TypeArguments="x:String">
@@ -32,10 +32,13 @@
       <x:String>System.Windows.Markup</x:String>
       <x:String>UiPath.Core</x:String>
       <x:String>UiPath.Core.Activities</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
     </sco:Collection>
   </TextExpression.NamespacesForImplementation>
   <TextExpression.ReferencesForImplementation>
-    <sco:Collection x:TypeArguments="AssemblyReference">
+    <scg:List x:TypeArguments="AssemblyReference" Capacity="31">
       <AssemblyReference>System.Activities</AssemblyReference>
       <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
       <AssemblyReference>mscorlib</AssemblyReference>
@@ -60,9 +63,15 @@
       <AssemblyReference>System.ComponentModel.Composition</AssemblyReference>
       <AssemblyReference>Microsoft.VisualStudio.Services.Common</AssemblyReference>
       <AssemblyReference>System.Collections.Immutable</AssemblyReference>
-    </sco:Collection>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+    </scg:List>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="RetrieveConfigMap" sap:VirtualizedContainerService.HintSize="1087,3341" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="RetrieveConfigMap" sap:VirtualizedContainerService.HintSize="1107,3691" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:Int32" Default="1" Name="testFlag" />
       <Variable x:TypeArguments="x:String" Name="configAssetName">
@@ -80,8 +89,8 @@
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="1045,91" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;Retrieving configuration map&quot;]" />
-    <ui:GetRobotAsset TimeoutMS="{x:Null}" AssetName="[in_testFlagAssetName]" DisplayName="Get test flag" sap:VirtualizedContainerService.HintSize="1045,51" sap2010:WorkflowViewState.IdRef="GetRobotAsset_1">
+    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="1045,92" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;Retrieving configuration map&quot;]" />
+    <ui:GetRobotAsset TimeoutMS="{x:Null}" AssetName="[in_testFlagAssetName]" CacheStrategy="None" DisplayName="Get test flag" sap:VirtualizedContainerService.HintSize="1045,52" sap2010:WorkflowViewState.IdRef="GetRobotAsset_1">
       <ui:GetRobotAsset.Value>
         <OutArgument x:TypeArguments="x:Int32">[testFlag]</OutArgument>
       </ui:GetRobotAsset.Value>
@@ -92,8 +101,8 @@
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
     </ui:GetRobotAsset>
-    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="1045,91" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[&quot;Test flag is &quot;+testFlag.ToString]" />
-    <If Condition="[testFlag = 0]" DisplayName="check test flag value" sap:VirtualizedContainerService.HintSize="1045,218" sap2010:WorkflowViewState.IdRef="If_1">
+    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="1045,92" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[&quot;Test flag is &quot;+testFlag.ToString]" />
+    <If Condition="[testFlag = 0]" DisplayName="check test flag value" sap:VirtualizedContainerService.HintSize="1045,376" sap2010:WorkflowViewState.IdRef="If_1">
       <If.Then>
         <Assign sap:VirtualizedContainerService.HintSize="262,60" sap2010:WorkflowViewState.IdRef="Assign_1">
           <Assign.To>
@@ -116,7 +125,7 @@
       </If.Else>
     </If>
     <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="1045,91" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Info" Message="[&quot;Retrieving config asset &quot;+configAssetName]" />
-    <ui:GetRobotAsset TimeoutMS="{x:Null}" AssetName="[in_configAssetName+&quot;.parts&quot;]" DisplayName="Get number of JSON strings" sap:VirtualizedContainerService.HintSize="1045,22" sap2010:WorkflowViewState.IdRef="GetRobotAsset_3">
+    <ui:GetRobotAsset TimeoutMS="{x:Null}" AssetName="[in_configAssetName+&quot;.parts&quot;]" CacheStrategy="None" DisplayName="Get number of JSON strings" sap:VirtualizedContainerService.HintSize="1045,22" sap2010:WorkflowViewState.IdRef="GetRobotAsset_3">
       <ui:GetRobotAsset.Value>
         <OutArgument x:TypeArguments="x:Int32">[jsonParts]</OutArgument>
       </ui:GetRobotAsset.Value>
@@ -142,7 +151,7 @@
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
           <ui:Comment sap:VirtualizedContainerService.HintSize="464,74" sap2010:WorkflowViewState.IdRef="Comment_2" Text="// If JSON is just 1, read configAssetName value and translate into a dictionary" />
-          <ui:GetRobotAsset TimeoutMS="{x:Null}" AssetName="[configAssetName]" DisplayName="Get JSON config" sap:VirtualizedContainerService.HintSize="464,22" sap2010:WorkflowViewState.IdRef="GetRobotAsset_2">
+          <ui:GetRobotAsset TimeoutMS="{x:Null}" AssetName="[configAssetName]" CacheStrategy="None" DisplayName="Get JSON config" sap:VirtualizedContainerService.HintSize="464,22" sap2010:WorkflowViewState.IdRef="GetRobotAsset_2">
             <ui:GetRobotAsset.Value>
               <OutArgument x:TypeArguments="x:String">[jsonConfig]</OutArgument>
             </ui:GetRobotAsset.Value>
@@ -190,7 +199,7 @@
                 </Assign.Value>
               </Assign>
               <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="464,91" sap2010:WorkflowViewState.IdRef="LogMessage_6" Level="Info" Message="[&quot;Reading JSON block from asset &quot;+configAssetName+&quot;.&quot;+counter.ToString]" />
-              <ui:GetRobotAsset TimeoutMS="{x:Null}" AssetName="[configAssetName+&quot;.&quot;+counter.ToString]" DisplayName="Get JSON i-th block" sap:VirtualizedContainerService.HintSize="464,22" sap2010:WorkflowViewState.IdRef="GetRobotAsset_4">
+              <ui:GetRobotAsset TimeoutMS="{x:Null}" AssetName="[configAssetName+&quot;.&quot;+counter.ToString]" CacheStrategy="None" DisplayName="Get JSON i-th block" sap:VirtualizedContainerService.HintSize="464,22" sap2010:WorkflowViewState.IdRef="GetRobotAsset_4">
                 <ui:GetRobotAsset.Value>
                   <OutArgument x:TypeArguments="ui:GenericValue">[partialJsonConfig]</OutArgument>
                 </ui:GetRobotAsset.Value>
@@ -222,21 +231,31 @@
         </Sequence>
       </If.Else>
     </If>
-    <ui:Comment sap:VirtualizedContainerService.HintSize="1045,169" sap2010:WorkflowViewState.IdRef="Comment_1" Text="// according to the test flag, we add a new item in the config dictionary&#xA;// assetSuffix is appended to the asset name when retrieving general assets from the Orchestrator&#xA;// if the test flag is true, the suffix is .test&#xA;// otherwise it is empty&#xA;// it is mostly used for credential assets" />
-    <If Condition="[testFlag = 0]" DisplayName="add item to config map" sap:VirtualizedContainerService.HintSize="1045,208" sap2010:WorkflowViewState.IdRef="If_3">
+    <ui:Comment sap:VirtualizedContainerService.HintSize="1045,170" sap2010:WorkflowViewState.IdRef="Comment_1" Text="// according to the test flag, we add a new item in the config dictionary&#xA;// assetSuffix is appended to the asset name when retrieving general assets from the Orchestrator&#xA;// if the test flag is true, the suffix is .test&#xA;// otherwise it is empty&#xA;// it is mostly used for credential assets" />
+    <If Condition="[testFlag = 0]" DisplayName="add item to config map" sap:VirtualizedContainerService.HintSize="340,376" sap2010:WorkflowViewState.IdRef="If_3">
       <If.Then>
-        <p:AddToDictionary x:TypeArguments="x:String, x:String" Dictionary="[out_configMap]" DisplayName="Add empty suffix to dictionary" sap:VirtualizedContainerService.HintSize="200,22" sap2010:WorkflowViewState.IdRef="AddToDictionary`2_1" Key="assetSuffix">
-          <p:AddToDictionary.Value>
+        <Assign sap:VirtualizedContainerService.HintSize="262,61" sap2010:WorkflowViewState.IdRef="Assign_9">
+          <Assign.To>
+            <OutArgument x:TypeArguments="x:String">[out_configMap("assetSuffix")]</OutArgument>
+          </Assign.To>
+          <Assign.Value>
+            <InArgument x:TypeArguments="x:String">.test</InArgument>
+          </Assign.Value>
+        </Assign>
+      </If.Then>
+      <If.Else>
+        <Assign sap:VirtualizedContainerService.HintSize="262,61" sap2010:WorkflowViewState.IdRef="Assign_8">
+          <Assign.To>
+            <OutArgument x:TypeArguments="x:String">[out_configMap("assetSuffix")]</OutArgument>
+          </Assign.To>
+          <Assign.Value>
             <InArgument x:TypeArguments="x:String">
               <Literal x:TypeArguments="x:String" Value="" />
             </InArgument>
-          </p:AddToDictionary.Value>
-        </p:AddToDictionary>
-      </If.Then>
-      <If.Else>
-        <p:AddToDictionary x:TypeArguments="x:String, x:String" Dictionary="[out_configMap]" DisplayName="Add test suffix to dictionary" sap:VirtualizedContainerService.HintSize="200,22" sap2010:WorkflowViewState.IdRef="AddToDictionary`2_2" Key="assetSuffix" Value=".test" />
+          </Assign.Value>
+        </Assign>
       </If.Else>
     </If>
-    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="1045,91" sap2010:WorkflowViewState.IdRef="LogMessage_4" Level="Info" Message="[&quot;Found &quot;+out_configMap.Count.ToString+&quot; entries in config map&quot;]" />
+    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="1045,92" sap2010:WorkflowViewState.IdRef="LogMessage_4" Level="Info" Message="[&quot;Found &quot;+out_configMap.Count.ToString+&quot; entries in config map&quot;]" />
   </Sequence>
 </Activity>
