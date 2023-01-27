@@ -1,5 +1,5 @@
 {
-  "name": "MEA3-FirstDataCards_Windows",
+  "name": "MEA3-FirstDataCards",
   "description": "FirstData Cards",
   "main": "FirstData_Main.xaml",
   "dependencies": {
@@ -14,7 +14,7 @@
   "entitiesStores": [],
   "schemaVersion": "4.0",
   "studioVersion": "21.10.5.0",
-  "projectVersion": "3.0.0",
+  "projectVersion": "3.0.1",
   "runtimeOptions": {
     "autoDispose": false,
     "netFrameworkLazyLoading": false,
